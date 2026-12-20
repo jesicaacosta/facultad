@@ -165,6 +165,8 @@ function save() {
     localSaveFailed = true;
     status("No se pudo guardar en este navegador.");
   }
+  /* Si Drive está conectado, programa la subida (js/drive.js). */
+  if (typeof driveSchedule === "function") driveSchedule();
   if (!ref || !pagesCol) return !localSaveFailed;
   status(
     localSaveFailed

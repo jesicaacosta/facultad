@@ -544,7 +544,7 @@ function shrink(f) {
 }
 /* Sube la imagen y la inserta como etiqueta IMG en la nota. */
 async function upImg(f) {
-  var as = await claude.use("assets");
+  var as = typeof claude === "undefined" ? null : await claude.use("assets");
   if (!as) {
     emsg("Subir imágenes no está disponible en esta vista.");
     return;

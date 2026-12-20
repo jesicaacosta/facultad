@@ -49,11 +49,15 @@
       Los scripts clásicos comparten el estado global que usan los eventos HTML.
       Mantener este orden carga primero los datos, luego las vistas y al final el inicio.
     -->
+    <!-- Librería de Google para pedir permiso (token) y poder usar Drive. -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="js/config.js"></script>
     <script src="js/state.js"></script>
     <script src="js/dashboard.js"></script>
     <script src="js/academic-views.js"></script>
     <script src="js/data-management.js"></script>
     <script src="js/notebook.js"></script>
+    <script src="js/drive.js"></script>
     <script src="js/bootstrap.js"></script>
   </body>
 </html>

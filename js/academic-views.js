@@ -217,7 +217,8 @@ function vCal() {
 }
 /* Presenta las herramientas de importación y copia de seguridad. */
 function vAj() {
-  return `<h2>Copia de seguridad</h2>
+  return `${driveSection()}
+    <h2>Copia de seguridad</h2>
     <p class="mu">Última actualización de tus datos: <b>${fd(S.updated)}</b></p>
     <div class="row">
       <button class="btn" onclick="dl()">Descargar copia de datos</button>

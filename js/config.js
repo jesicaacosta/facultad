@@ -1,17 +1,17 @@
-// Guardamos datos fijos de configuración en un objeto que no se puede editar por accidente.
-export const APP_CONFIG = Object.freeze({
-  // Acá va el ID público que te da Google Cloud (no es una contraseña secreta).
+/* Configuración pública de Google.
+   OJO: esto se carga como <script> común (no como módulo), así que NO usamos "export".
+   El resto de la app son scripts comunes que comparten variables globales. */
+
+// Object.freeze: nadie puede modificar estos valores por accidente mientras corre la app.
+var APP_CONFIG = Object.freeze({
+  // ID público que te da Google Cloud (no es una contraseña ni un secreto).
+  // Pegalo entre las comillas. Termina en ".apps.googleusercontent.com".
   googleClientId: "",
-  // Permiso mínimo: solo tocar archivos creados por esta app.
+  // Permiso mínimo: solo tocar los archivos que crea esta misma app (no el resto de tu Drive).
   driveScope: "https://www.googleapis.com/auth/drive.file",
-  // Nombre del archivo donde se guardan tus materias y notas.
+  // Nombre del archivo donde se guardan tus materias, notas y cuadernos.
   driveFileName: "mi-facultad-datos.json",
 });
 
-// Revisa antes de intentar conectar que hayas pegado un Client ID con formato válido.
-export function checkClientId() {
-  const id = APP_CONFIG.googleClientId.trim(); // Quitamos espacios al principio y al final.
-  if (!id.endsWith(".apps.googleusercontent.com")) { // Validamos que tenga el formato correcto.
-    throw new Error("Falta configurar un Client ID válido en js/config.js"); // Lanzamos un error si no es válido. 
-  }
-}
+// drive.js lee esta variable global para saber qué Client ID usar.
+var GOOGLE_CLIENT_ID = APP_CONFIG.googleClientId.trim(); // trim() quita espacios sobrantes

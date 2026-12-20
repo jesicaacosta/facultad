@@ -6,6 +6,13 @@ try {
   status("No se pudo leer el guardado local de este navegador.");
 }
 initializeBackupBaseline();
+if (typeof claude === "undefined") {
+  /* Fuera de Claude: datos en este navegador (localStorage) y, si lo conectás, en Drive. */
+  ready = true;
+  render();
+  status("modo local");
+  driveBoot();
+} else
 (async function () {
   try {
     var u = await claude.use("user"),
