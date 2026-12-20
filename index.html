@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Mi Facultad</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Estilos globales y componentes visuales de la aplicación. -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Encabezado e ilustración: se usa una imagen distinta en pantallas pequeñas. -->
+    <div class="hero">
+      <picture class="hero-picture">
+        <source media="(max-width: 699px)" srcset="hero-m.jpg" />
+        <img
+          class="himg"
+          src="hero.jpg"
+          alt="Ilustración tecnológica de ciberdefensa"
+        />
+      </picture>
+      <div class="ht">
+        <div>
+          <div class="script">Mi Facultad &#9825;</div>
+          <div class="sub">Lic. en Ciberdefensa &middot; UNDEF</div>
+        </div>
+        <span id="st">cargando…</span>
+      </div>
+    </div>
+    <!-- Reloj, navegación y contenido dinámico de cada sección. -->
+    <div id="clk"></div>
+    <nav id="nav"></nav>
+    <div id="savebar" class="savebar" hidden aria-live="polite"></div>
+    <main id="app"></main>
+    <!-- Diálogo reutilizable para detalles de materias y cursos. -->
+    <div id="m"><div class="sheet" id="sh"></div></div>
+    <!-- Imagen decorativa del pie de página. -->
+    <div class="pets">
+      <img class="pets-image" src="dogs.jpg" alt="Tres perritos" />
+      <span>Tech girl in progress &#9825;</span>
+    </div>
+    <!--
+      Los scripts clásicos comparten el estado global que usan los eventos HTML.
+      Mantener este orden carga primero los datos, luego las vistas y al final el inicio.
+    -->
+    <script src="js/state.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/academic-views.js"></script>
+    <script src="js/data-management.js"></script>
+    <script src="js/notebook.js"></script>
+    <script src="js/bootstrap.js"></script>
+  </body>
+</html>
