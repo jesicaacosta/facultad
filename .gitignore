@@ -1,2 +1,6 @@
 # Ignore all JSON files that match the pattern "mi-facultad-copia-*.json"
 mi-facultad-copia-*.json 
+
+# Copias de seguridad: contienen datos personales, nunca al repo
+mi-facultad-*.json
+
