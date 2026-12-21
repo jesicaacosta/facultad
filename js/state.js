@@ -20,6 +20,7 @@ var TABS = [
   ["plan", "Ciberdefensa"],
   ["cursos", "Cursos"],
   ["cal", "Calendario"],
+  ["drive", "Google Drive"],
   ["ajustes", "Importar"],
 ];
 var $ = function (i) {

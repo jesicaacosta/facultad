@@ -57,6 +57,7 @@ function render() {
     plan: vPlan,
     cursos: vCursos,
     cal: vCal,
+    drive: vDrive,
     ajustes: vAj,
   }[tab]();
   updateSaveUI();
